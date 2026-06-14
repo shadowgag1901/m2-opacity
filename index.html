@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Opacity</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+
+    .box {
+      width: 100px; height: 60px; background: #3498db;
+      color: white; text-align: center; line-height: 60px;
+      display: inline-block; margin: 8px; border-radius: 6px;
+    }
+
+    /* opacity: 0 (invisible) → 1 (solid) */
+    .o1 { opacity: 1; }
+    .o2 { opacity: 0.75; }
+    .o3 { opacity: 0.5; }
+    .o4 { opacity: 0.25; }
+    .o5 { opacity: 0.1; }
+
+    /* hover to reveal */
+    .reveal {
+      opacity: 0.3; transition: 0.3s;
+    }
+    .reveal:hover { opacity: 1; }
+
+    /* rgba vs opacity — opacity affects CHILDREN too */
+    .rgba-box {
+      width: 120px; padding: 15px; display: inline-block; margin: 8px;
+      color: white; text-align: center; border-radius: 6px; vertical-align: top;
+    }
+    .rgba-bg { background: rgba(52, 152, 219, 0.5); }    /* only bg is transparent */
+    .opacity-bg { background: #3498db; opacity: 0.5; }     /* everything fades */
+  </style>
+</head>
+<body>
+
+  <h2>CSS Opacity (0 → 1)</h2>
+
+  <div class="box o1">1.0</div>
+  <div class="box o2">0.75</div>
+  <div class="box o3">0.5</div>
+  <div class="box o4">0.25</div>
+  <div class="box o5">0.1</div>
+
+  <p style="margin-top:15px;">
+    <span class="box reveal" style="background:#e74c3c;">Hover me</span>
+    ← <code>opacity: 0.3 → 1 on hover</code>
+  </p>
+
+  <h2 style="margin-top:25px;">rgba() vs opacity</h2>
+  <div class="rgba-box rgba-bg">
+    <strong>rgba()</strong><br>Text is sharp<br>(only bg fades)
+  </div>
+  <div class="rgba-box opacity-bg">
+    <strong>opacity</strong><br>Text fades too<br>(everything fades)
+  </div>
+
+</body>
+</html>
